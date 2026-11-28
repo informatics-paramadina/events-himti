@@ -120,14 +120,11 @@ export default function ParticipantsPage() {
 
     // Filter by search
     if (search) {
-      filtered = filtered.filter(
-        (p) =>
-          p.nama.toLowerCase().includes(search.toLowerCase()) ||
-          p.email.toLowerCase().includes(search.toLowerCase()) ||
-          p.nim.includes(search) ||
-          p.jurusan.toLowerCase().includes(search.toLowerCase()),
-        p.divisi?.toLowerCase().includes(search.toLowerCase()) ||
-          p.instansi?.toLowerCase().includes(search.toLowerCase()),
+      const q = search.toLowerCase();
+      filtered = filtered.filter((p) =>
+        [p.nama, p.email, p.nim, p.jurusan, p.divisi, p.instansi].some(
+          (field) => (field || "").toLowerCase().includes(q),
+        ),
       );
     }
 
